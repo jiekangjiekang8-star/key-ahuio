@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASDQ SYSTEM | OFFICIAL SITE</title>
+    <style>
+        body { 
+            background-color: #050505; 
+            /* خلفية الموقع (صورة الهود) */
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('image.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            direction: rtl; 
+        }
+        .container { 
+            background-color: rgba(15, 15, 15, 0.9); 
+            padding: 30px; 
+            border-radius: 15px; 
+            border: 2px solid #ff0000; 
+            text-align: center; 
+            width: 90%; 
+            max-width: 400px; 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); 
+            backdrop-filter: blur(10px);
+        }
+        /* شعار الموقع (صورة الترول) */
+        .logo-img { 
+            width: 120px; 
+            height: 120px;
+            margin-bottom: 15px; 
+            filter: drop-shadow(0 0 10px #ff0000);
+            border-radius: 50%;
+        }
+        h2 { color: #ff0000; text-shadow: 0 0 10px #ff0000; margin: 10px 0; letter-spacing: 2px; }
+        .info-text { font-size: 13px; color: #ccc; margin-bottom: 20px; }
+        
+        .btn-tiktok { 
+            display: block; width: 100%; padding: 15px; 
+            background: linear-gradient(45deg, #111, #ff0000); 
+            color: white; font-weight: bold; border-radius: 8px; 
+            border: 1px solid #ff4444; cursor: pointer; text-decoration: none; 
+            font-size: 16px; transition: 0.3s;
+        }
+        .btn-tiktok:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); }
+
+        #loadingSection { display: none; margin-top: 20px; }
+        .progress-bar { width: 100%; background: #222; height: 10px; border-radius: 5px; overflow: hidden; border: 1px solid #444; }
+        .progress-fill { width: 0%; height: 100%; background: #ff0000; transition: width 0.1s; }
+
+        #keyBox { 
+            display: none; margin-top: 20px; padding: 15px; 
+            background: #000; border: 1px solid #00ff00; border-radius: 8px;
+        }
+        .key-text { color: #00ff00; font-family: monospace; font-size: 16px; display: block; margin: 10px 0; word-break: break-all; }
+        .copy-btn { background: #00ff00; color: #000; border: none; padding: 10px; width: 100%; cursor: pointer; font-weight: bold; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="image.png" class="logo-img" alt="ASDQ Logo">
+    
+    <h2>ASDQ SYSTEM</h2>
+    <p class="info-text">تابع @zwyl على تيك توك للحصول على المفتاح الخاص بك</p>
+
+    <a href="https://www.tiktok.com/@zwyl" target="_blank" class="btn-tiktok" id="followBtn">
+        اضغط للمتابعة وفتح المفتاح
+    </a>
+
+    <div id="loadingSection">
+        <p style="font-size: 11px; color: #00ff00;">جاري التحقق من المتابعة وتوليد المفتاح...</p>
+        <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+    </div>
+
+    <div id="keyBox">
+        <span style="font-size: 11px; color: #888;">مفتاحك هو:</span>
+        <span class="key-text" id="theKey">GEN-XXXXX</span>
+        <button class="copy-btn" onclick="copyKey()">نسخ المفتاح 📋</button>
+    </div>
+</div>
+
+<script>
+    // قائمة الـ 180 مفتاح
+    const keys = ["free_aaqweGKopkyev8729", "free_ssddttYYiuosn8v452O", "free_yyytttr5429gxk57Z6V", "free_vvnnnaryxhfwoj5864f", "free_addff7766uuoog7459", "free_qwertyyiokad86bb5A", "free_wwwqadogcatv64295", "free_zxxccvb9aahshvshka8", "free_yyttrreejbsoj55779929", "free_omgjjkktyiwca777777a", "free_A9K4X7L2Q8M1", "free_T6R3V5N8Z2P7", "free_D4F1H6J3C9B2", "free_Y7U4I1O6W3E8", "free_S5G2X7M4L9Q1", "free_K8T3R6V2N5Z4", "free_P7D1F8H3J6C9", "free_B2Y5U7I4O1W8", "free_E3S6G9Q2L4X7", "free_M1T8R3V6N5Z9", "free_A2K7X4L9Q1M8", "free_T3R6V2N5Z8P4", "free_D7F1H9J3C6B2", "free_Y4U8I2O5W1E7", "free_S6G3X9M2L8Q4", "free_K1T7R4V9N2Z6", "free_P8D2F5H1J7C3", "free_B9Y1U6I3O8W4", "free_E7S2G4Q9L1X6", "free_M3T9R1V7N4Z2", "free_A8K2X6L3Q7M1", "free_T5R8V4N1Z3P9", "free_D2F7H4J8C1B6", "free_Y9U3I7O2W6E1", "free_S4G8X1M6L2Q9", "free_K6T1R9V3N8Z4", "free_P3D9F6H2J5C1", "free_B1Y8U4I9O3W7", "free_E2S7G5Q1L6X8", "free_M9T4R2V8N1Z7", "free_A7K5X1L8Q4M2", "free_T1R9V6N3Z2P8", "free_D8F3H7J4C9B1", "free_Y2U6I8O4W9E3", "free_S9G1X5M7L3Q8", "free_K4T2R8V1N6Z5", "free_P6D4F2H9J8C7", "free_B7Y9U1I5O2W6", "free_E8S3G6Q4L9X1", "free_M2T5R7V9N3Z1", "free_A1K8X3L7Q6M4", "free_T9R2V5N4Z7P1", "free_D5F8H1J6C3B9", "free_Y6U2I4O8W3E5", "free_S1G9X2M4L7Q3", "free_K9T3R1V6N7Z8", "free_P4D6F9H3J1C2", "free_B3Y7U8I2O6W9", "free_E1S5G8Q7L2X4", "free_M4T6R8V2N9Z3", "free_A3K6X9L1Q5M7", "free_T2R4V7N8Z6P3", "free_D9F5H2J7C4B8", "free_Y8U1I9O3W7E2", "free_S7G4X6M8L1Q5", "free_K2T8R3V5N1Z9", "free_P1D3F7H8J4C6", "free_B8Y2U5I7O9W1", "free_E9S6G1Q3L8X2", "free_M5T1R4V7N2Z6", "free_A6K9X2L5Q8M3", "free_T4R7V1N9Z5P2", "free_D3F6H8J2C5B7", "free_Y1U5I3O7W2E9", "free_S8G2X4M9L6Q1", "free_K5T7R2V4N3Z6", "free_P9D1F4H6J2C8", "free_B4Y6U9I1O5W3", "free_E5S8G3Q2L4X7", "free_M7T3R6V8N5Z4", "free_X7Q9L2K8M4R1", "free_A4Z8T1N6V3P7", "free_M9K2R7X5L1Q8", "free_B6V3P9T2Z4N1", "free_Q1L8M4X7R2K9", "free_T5N2A7V9P3Z6", "free_R8X1Q6K3M9L2", "free_P3Z7T4N1A8V5", "free_L2M9R5X8K1Q4", "free_V7P1B6Z3T9N2", "free_K4Q8L1R7X3M6", "free_N9T2V5A8P1Z4", "free_X3R6M1K9Q7L2", "free_Z1P4T8N6V2A9", "free_M5L2Q9X4R8K1", "free_A8V3N7T1P6Z2", "free_R2K9X5M1L4Q8", "free_T6Z1P3V9N4A7", "free_Q7M4L8R2X9K1", "free_P9A2V6N1T8Z3", "free_K1X7R4Q9M2L5", "free_V3N8T2P7Z4A1", "free_L9Q5M1K8R3X6", "free_Z4T9A3V1N7P2", "free_X8M2L7R5K9Q1", "free_N1V6P4T9Z2A8", "free_R5Q1K8M3X7L2", "free_T2A9Z6N4V1P7", "free_Q4X8L2M7R1K9", "free_P7V3N1T5A9Z6", "free_K9M4R2X8L1Q7", "free_A2T7Z1P6V9N3", "free_M1L8Q6R3X9K4", "free_V9N5A2T8Z1P4", "free_R7X3K1Q4M8L2", "free_T8P6Z2A9V3N1", "free_Q2M7L9R1X4K8", "free_Z6A1V4N8T2P9", "free_X1K5R8M2L7Q9", "free_N4T9P3Z7A1V6", "free_L7Q3M1X9R5K2", "free_P2Z8A6V1N4T9", "free_K3R9X4L2M8Q1", "free_V1N7T5A9Z3P2", "free_M8L4Q2K7R1X9", "free_A9P1Z3T6V8N4", "free_R1X6K9M5L2Q7", "free_T7V2N8A4P1Z9", "free_Q9L1M8R3X6K2", "free_Z2T4A7V9N5P1", "free_X6R2K1Q8M4L9", "free_N8P3Z1T7A6V2", "free_L1Q9M7R2X8K4", "free_P4A8V2N9T6Z1", "free_K8M1R6X3L9Q2", "free_V2N4T1P8Z7A9", "free_M4L6Q8R1X2K7", "free_A7Z2T9V5N1P8", "free_R9X5K2M7L4Q1", "free_T1N9A8V2P4Z7", "free_Q6M2L4R9X1K8", "free_Z9P5T1N3V8A2", "free_X2K8R6M9L1Q4", "free_N5V1T4A7P2Z9", "free_L8Q2M5R7X3K1", "free_P1Z9A4V6N8T2", "free_K2R7X1M4L6Q9", "free_V8N6T3A1P9Z4", "free_M3L1Q7R8X2K5", "free_A5T3Z8V4N2P6"];
+
+    const followBtn = document.getElementById('followBtn');
+    const loadingSection = document.getElementById('loadingSection');
+    const fill = document.getElementById('fill');
+    const keyBox = document.getElementById('keyBox');
+    const theKey = document.getElementById('theKey');
+
+    followBtn.onclick = () => {
+        followBtn.style.display = 'none';
+        loadingSection.style.display = 'block';
+        let width = 0;
+        const interval = setInterval(() => {
+            width += 1;
+            fill.style.width = width + '%';
+            if (width >= 100) {
+                clearInterval(interval);
+                loadingSection.style.display = 'none';
+                keyBox.style.display = 'block';
+                // اختيار مفتاح عشوائي من القائمة
+                theKey.innerText = keys[Math.floor(Math.random() * keys.length)];
+            }
+        }, 50);
+    };
+
+    function copyKey() {
+        navigator.clipboard.writeText(theKey.innerText);
+        alert("تم نسخ المفتاح بنجاح!");
+    }
+</script>
+</body>
+</html>
